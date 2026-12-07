@@ -4,7 +4,9 @@ import {
   loadQuotesForPhilosopher,
 } from './quotes.js';
 
-const SPIN_DURATION_MS = 4800;
+const SPIN_DURATION_MS = 3800;
+const SETTLE_DURATION_MS = 240;
+const SETTLE_OVERSHOOT_DEG = 2.2;
 const LONG_QUOTE_THRESHOLD = 200;
 
 function renderDialTicks(ticksGroup) {
@@ -44,42 +46,66 @@ function setActivePhilosopherLabel(labels, activeId) {
   }
 }
 
-async function animateNeedle(needle, startAngle, endAngle) {
+async function runMainSpin(needle, startAngle, endAngle) {
   const prefersReducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   ).matches;
 
   if (prefersReducedMotion || typeof needle.animate !== 'function') {
     needle.style.transform = `rotate(${endAngle}deg)`;
-    return;
+    return false;
   }
 
-  const animation = needle.animate(
+  const overshootAngle = endAngle + SETTLE_OVERSHOOT_DEG;
+  const mainSpin = needle.animate(
     [
-      { transform: `rotate(${startAngle}deg)`, offset: 0 },
-      {
-        transform: `rotate(${endAngle + 4.2}deg)`,
-        offset: 0.85,
-        easing: 'cubic-bezier(0.18, 0.9, 0.25, 1)',
-      },
-      { transform: `rotate(${endAngle - 1.6}deg)`, offset: 0.94 },
-      { transform: `rotate(${endAngle}deg)`, offset: 1 },
+      { transform: `rotate(${startAngle}deg)` },
+      { transform: `rotate(${overshootAngle}deg)` },
     ],
     {
       duration: SPIN_DURATION_MS,
-      easing: 'cubic-bezier(0.18, 0.9, 0.25, 1)',
+      easing: 'cubic-bezier(0.22, 0.68, 0.36, 1)',
       fill: 'forwards',
     }
   );
 
   try {
-    await animation.finished;
-    animation.cancel();
+    await mainSpin.finished;
   } catch {
     // Fallback if animation was interrupted
   }
 
+  needle.style.transform = `rotate(${overshootAngle}deg)`;
+  mainSpin.cancel();
+  return true;
+}
+
+function startSettleAnimation(needle, endAngle, onComplete) {
+  const overshootAngle = endAngle + SETTLE_OVERSHOOT_DEG;
+  const settle = needle.animate(
+    [
+      { transform: `rotate(${overshootAngle}deg)` },
+      { transform: `rotate(${endAngle}deg)` },
+    ],
+    {
+      duration: SETTLE_DURATION_MS,
+      easing: 'ease-out',
+      fill: 'forwards',
+    }
+  );
+
   needle.style.transform = `rotate(${endAngle}deg)`;
+
+  settle.finished
+    .then(() => {
+      settle.cancel();
+      onComplete(settle);
+    })
+    .catch(() => {
+      onComplete(settle);
+    });
+
+  return settle;
 }
 
 function initApp() {
@@ -99,6 +125,7 @@ function initApp() {
   const state = {
     isSpinning: false,
     currentAngle: 0,
+    settleAnimation: null,
     seenByAuthor: {},
     lastIndexByAuthor: {},
   };
@@ -131,6 +158,12 @@ function initApp() {
       return;
     }
 
+    if (state.settleAnimation) {
+      state.settleAnimation.cancel();
+      state.settleAnimation = null;
+      needle.style.transform = `rotate(${state.currentAngle}deg)`;
+    }
+
     state.isSpinning = true;
     errorBanner.hidden = true;
     errorBanner.textContent = '';
@@ -146,8 +179,24 @@ function initApp() {
     quotesPromise.catch(() => {});
 
     try {
-      await animateNeedle(needle, state.currentAngle, spinResult.targetAngle);
+      const shouldSettle = await runMainSpin(
+        needle,
+        state.currentAngle,
+        spinResult.targetAngle
+      );
       state.currentAngle = spinResult.targetAngle;
+
+      if (shouldSettle) {
+        state.settleAnimation = startSettleAnimation(
+          needle,
+          spinResult.targetAngle,
+          (finishedSettle) => {
+            if (state.settleAnimation === finishedSettle) {
+              state.settleAnimation = null;
+            }
+          }
+        );
+      }
 
       const quotesForAuthor = await quotesPromise;
       revealOutcome(spinResult.philosopher, quotesForAuthor);
