@@ -1,0 +1,47 @@
+{
+  "hosting": {
+    "site": "bussola-estoica",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "**/.*",
+      "**/.*/**",
+      "**/node_modules/**",
+      ".git/**",
+      ".agents/**",
+      ".firebase/**",
+      "docs/**",
+      "scripts/**",
+      "tests/**",
+      "AGENTS.md",
+      "README.md",
+      "package.json",
+      "package-lock.json",
+      "frases.csv"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "headers": [
+      {
+        "source": "**/*.csv",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/csv; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=300"
+          }
+        ]
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
