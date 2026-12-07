@@ -146,15 +146,6 @@ body {
     transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cardinal-axis {
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--brass-muted);
-  transition: color 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 .cardinal-name {
   font-family: var(--font-display);
   font-size: clamp(1.125rem, 2.4vw, 1.5rem);
@@ -166,10 +157,6 @@ body {
 .cardinal-label[data-active='true'] {
   color: var(--brass-bright);
   transform: scale(1.05);
-}
-
-.cardinal-label[data-active='true'] .cardinal-axis {
-  color: var(--brass-bright);
 }
 
 .dial-frame {
@@ -354,7 +341,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .cardinal-label,
-  .cardinal-axis,
   .compass-hub,
   .quote-stage {
     transition-duration: 0.01ms;

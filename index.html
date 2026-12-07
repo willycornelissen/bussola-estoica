@@ -25,7 +25,6 @@
             data-direction="north"
             data-active="false"
           >
-            <span class="cardinal-axis" aria-hidden="true">N</span>
             <span class="cardinal-name">Marco Aurélio</span>
           </span>
 
@@ -36,7 +35,6 @@
             data-active="false"
           >
             <span class="cardinal-name">Sêneca</span>
-            <span class="cardinal-axis" aria-hidden="true">O</span>
           </span>
 
           <div class="dial-frame">
@@ -56,15 +54,26 @@
                   <stop offset="50%" stop-color="#B79246" />
                   <stop offset="100%" stop-color="#F0D796" />
                 </linearGradient>
-                <linearGradient id="needle-north" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#F4DB9C" />
-                  <stop offset="55%" stop-color="#D9B66B" />
-                  <stop offset="100%" stop-color="#9E7F40" />
+                <linearGradient id="needle-north-light" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FAF0CE" />
+                  <stop offset="65%" stop-color="#E7C87E" />
+                  <stop offset="100%" stop-color="#C89F4F" />
                 </linearGradient>
-                <linearGradient id="needle-south" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#35485E" />
-                  <stop offset="100%" stop-color="#1B2838" />
+                <linearGradient id="needle-north-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#C9A252" />
+                  <stop offset="100%" stop-color="#8B6C31" />
                 </linearGradient>
+                <linearGradient id="needle-south-light" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#435A75" />
+                  <stop offset="100%" stop-color="#27384D" />
+                </linearGradient>
+                <linearGradient id="needle-south-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#26364A" />
+                  <stop offset="100%" stop-color="#141F2D" />
+                </linearGradient>
+                <filter id="needle-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#02050A" flood-opacity="0.65" />
+                </filter>
               </defs>
 
               <circle cx="200" cy="200" r="192" fill="url(#dial-depth)" stroke="url(#brass-ring)" stroke-width="2.5" />
@@ -85,10 +94,12 @@
                 <polygon points="282,118 208,192 200,200 192,192" fill="#9E7F40" opacity="0.55" transform="rotate(315 200 200)" />
               </g>
 
-              <g id="compass-needle" class="compass-needle">
-                <polygon points="200,34 214,200 200,186 186,200" fill="url(#needle-north)" stroke="#F7E4B4" stroke-width="0.75" />
-                <polygon points="200,344 214,200 200,214 186,200" fill="url(#needle-south)" stroke="#627892" stroke-width="0.75" />
-                <circle cx="200" cy="200" r="14" fill="#0E1722" stroke="#D9B66B" stroke-width="2" />
+              <g id="compass-needle" class="compass-needle" filter="url(#needle-shadow)">
+                <polygon points="200,12 200,200 176,200" fill="url(#needle-north-light)" stroke="#F7E4B4" stroke-width="0.75" />
+                <polygon points="200,12 224,200 200,200" fill="url(#needle-north-dark)" stroke="#B89246" stroke-width="0.75" />
+                <polygon points="200,372 200,200 178,200" fill="url(#needle-south-light)" stroke="#627892" stroke-width="0.75" />
+                <polygon points="200,372 222,200 200,200" fill="url(#needle-south-dark)" stroke="#495E76" stroke-width="0.75" />
+                <circle cx="200" cy="200" r="18" fill="#0E1722" stroke="#D9B66B" stroke-width="2.5" />
               </g>
             </svg>
 
@@ -108,7 +119,6 @@
             data-direction="east"
             data-active="false"
           >
-            <span class="cardinal-axis" aria-hidden="true">L</span>
             <span class="cardinal-name">Epíteto</span>
           </span>
 
@@ -118,7 +128,6 @@
             data-direction="south"
             data-active="false"
           >
-            <span class="cardinal-axis" aria-hidden="true">S</span>
             <span class="cardinal-name">Zenão</span>
           </span>
         </div>

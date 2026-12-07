@@ -4,7 +4,7 @@ import {
   loadQuotesForPhilosopher,
 } from './quotes.js';
 
-const SPIN_DURATION_MS = 2400;
+const SPIN_DURATION_MS = 4800;
 const LONG_QUOTE_THRESHOLD = 200;
 
 function renderDialTicks(ticksGroup) {
@@ -58,16 +58,16 @@ async function animateNeedle(needle, startAngle, endAngle) {
     [
       { transform: `rotate(${startAngle}deg)`, offset: 0 },
       {
-        transform: `rotate(${endAngle + 3.2}deg)`,
-        offset: 0.84,
-        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        transform: `rotate(${endAngle + 4.2}deg)`,
+        offset: 0.85,
+        easing: 'cubic-bezier(0.18, 0.9, 0.25, 1)',
       },
-      { transform: `rotate(${endAngle - 1.4}deg)`, offset: 0.93 },
+      { transform: `rotate(${endAngle - 1.6}deg)`, offset: 0.94 },
       { transform: `rotate(${endAngle}deg)`, offset: 1 },
     ],
     {
       duration: SPIN_DURATION_MS,
-      easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+      easing: 'cubic-bezier(0.18, 0.9, 0.25, 1)',
       fill: 'forwards',
     }
   );
@@ -122,7 +122,7 @@ function initApp() {
     quoteTextEl.dataset.length =
       drawn.quote.quote.length > LONG_QUOTE_THRESHOLD ? 'long' : 'normal';
     quoteTextEl.textContent = `“${drawn.quote.quote}”`;
-    quoteAuthorEl.textContent = `${philosopher.name} (${philosopher.direction})`;
+    quoteAuthorEl.textContent = philosopher.name;
     quoteStage.dataset.state = 'revealed';
   }
 
