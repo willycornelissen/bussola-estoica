@@ -82,23 +82,6 @@ describe('parseQuotesCsv', () => {
     assert.throws(() => parseQuotesCsv('frase,autor\nSem autor,Desconhecido'), /nenhuma frase/i);
   });
 
-  it('parses the workspace frases.csv accurately with all 72 quotes across 4 authors', async () => {
-    const csvText = await readFile(new URL('../frases.csv', import.meta.url), 'utf8');
-    const quotes = parseQuotesCsv(csvText);
-
-    assert.equal(quotes.length, 72);
-
-    const counts = quotes.reduce((acc, item) => {
-      acc[item.philosopherId] = (acc[item.philosopherId] ?? 0) + 1;
-      return acc;
-    }, {});
-
-    assert.equal(counts['zenao'], 7);
-    assert.equal(counts['epiteto'], 21);
-    assert.equal(counts['seneca'], 24);
-    assert.equal(counts['marco-aurelio'], 20);
-  });
-
   it('parses all four individual philosopher CSV files accurately', async () => {
     const expectedCounts = {
       'marco-aurelio': 23,

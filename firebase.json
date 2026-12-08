@@ -17,8 +17,7 @@
       "AGENTS.md",
       "README.md",
       "package.json",
-      "package-lock.json",
-      "frases.csv"
+      "package-lock.json"
     ],
     "cleanUrls": true,
     "trailingSlash": false,
