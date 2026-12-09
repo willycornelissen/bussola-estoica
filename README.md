@@ -12,12 +12,12 @@ Ao acionar o botão central (**Girar**) da bússola:
 
 ### Filósofos e pontos cardeais
 
-| Direção | Ângulo | Filósofo | Arquivo CSV |
-| :--- | :---: | :--- | :--- |
-| Norte (`N`) | `0°` | Marco Aurélio | `marco-aurelio.csv` |
-| Leste (`L`) | `90°` | Epíteto | `epiteto.csv` |
-| Sul (`S`) | `180°` | Zenão | `zenon.csv` |
-| Oeste (`O`) | `270°` | Sêneca | `seneca.csv` |
+| Direção | Ângulo | Filósofo | Arquivo CSV | Frases |
+| :--- | :---: | :--- | :--- | :---: |
+| Norte (`N`) | `0°` | Marco Aurélio | `marco-aurelio.csv` | 23 |
+| Leste (`L`) | `90°` | Epíteto | `epiteto.csv` | 27 |
+| Sul (`S`) | `180°` | Zenão | `zenon.csv` | 22 |
+| Oeste (`O`) | `270°` | Sêneca | `seneca.csv` | 27 |
 
 ## Estrutura do projeto
 
