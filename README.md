@@ -1,4 +1,4 @@
-# Bússola Estóica
+# Bússola-Roleta Estóica
 
 Aplicação web estática interativa que simula uma bússola em SVG para sortear um dos quatro filósofos estóicos e exibir uma reflexão correspondente.
 
