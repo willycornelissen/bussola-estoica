@@ -8,6 +8,14 @@ const SPIN_DURATION_MS = 3800;
 const SETTLE_DURATION_MS = 240;
 const SETTLE_OVERSHOOT_DEG = 2.2;
 const LONG_QUOTE_THRESHOLD = 200;
+const EXTRA_LONG_QUOTE_THRESHOLD = 420;
+
+function resolveQuoteLengthCategory(quoteLength) {
+  if (quoteLength > EXTRA_LONG_QUOTE_THRESHOLD) {
+    return 'extra-long';
+  }
+  return quoteLength > LONG_QUOTE_THRESHOLD ? 'long' : 'normal';
+}
 
 function renderDialTicks(ticksGroup) {
   if (!ticksGroup) {
@@ -19,8 +27,8 @@ function renderDialTicks(ticksGroup) {
   for (let deg = 0; deg < 360; deg += 5) {
     const isMajor = deg % 30 === 0;
     const isMedium = deg % 15 === 0;
-    const innerRadius = isMajor ? 162 : isMedium ? 168 : 172;
-    const outerRadius = 178;
+    const innerRadius = isMajor ? 164 : isMedium ? 171 : 175;
+    const outerRadius = 180;
 
     const tick = document.createElementNS(svgNs, 'line');
     tick.setAttribute('x1', '200');
@@ -146,8 +154,9 @@ function initApp() {
       [philosopher.id]: drawn.index,
     };
 
-    quoteTextEl.dataset.length =
-      drawn.quote.quote.length > LONG_QUOTE_THRESHOLD ? 'long' : 'normal';
+    quoteTextEl.dataset.length = resolveQuoteLengthCategory(
+      drawn.quote.quote.length
+    );
     quoteTextEl.textContent = `“${drawn.quote.quote}”`;
     quoteAuthorEl.textContent = philosopher.name;
     quoteStage.dataset.state = 'revealed';
@@ -205,8 +214,8 @@ function initApp() {
       quoteStage.dataset.state = 'idle';
       quoteTextEl.dataset.length = 'normal';
       quoteTextEl.textContent =
-        'Toque no centro da bússola para revelar um pensamento estóico.';
-      quoteAuthorEl.textContent = '';
+        'Destilado dos fragmentos de Epíteto, Sêneca, Marco Aurélio e Zenão.';
+      quoteAuthorEl.textContent = 'Toque em Girar para revelar uma reflexão.';
       errorBanner.hidden = false;
       errorBanner.textContent =
         error instanceof Error

@@ -3,147 +3,178 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bússola e Roleta Estóica</title>
+  <title>O Labirinto e a Bússola</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="page-shell">
-    <header class="site-header">
-      <h1>Bússola e Roleta Estóica</h1>
-      <p class="subtitle">Toque o centro da bússola para sortear um filósofo e uma reflexão.</p>
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop-labyrinth"></div>
+    <div class="backdrop-veil"></div>
+    <div class="backdrop-navy"></div>
+  </div>
+
+  <main class="page-shell">
+    <header class="hero-header">
+      <h1 class="hero-title">
+        O Labirinto<br>e a <span class="hero-title-accent">Bússola</span>
+      </h1>
+      <p class="hero-subtitle">
+        Uma filosofia prática para navegar o caos, o tempo e a adversidade.
+      </p>
     </header>
 
-    <main class="compass-experience">
-      <section class="compass-stage" aria-label="Bússola dos filósofos estóicos">
-        <div class="compass-grid">
-          <span
-            class="cardinal-label cardinal-north"
-            data-philosopher="marco-aurelio"
-            data-direction="north"
-            data-active="false"
+    <section class="quote-section" aria-label="Frase sorteada">
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+      <figure
+        id="quote-stage"
+        class="quote-stage"
+        aria-live="polite"
+        aria-atomic="true"
+        data-state="idle"
+      >
+        <blockquote id="quote-text" class="quote-text">
+          Destilado dos fragmentos de Epíteto, Sêneca, Marco Aurélio e Zenão.
+        </blockquote>
+        <figcaption id="quote-author" class="quote-author">
+          Toque em Girar para revelar uma reflexão.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="compass-stage" aria-label="Bússola dos filósofos estóicos">
+      <div class="compass-grid">
+        <span
+          class="cardinal-label cardinal-north"
+          data-philosopher="marco-aurelio"
+          data-direction="north"
+          data-active="false"
+        >
+          <span class="cardinal-name">Marco Aurélio</span>
+        </span>
+
+        <span
+          class="cardinal-label cardinal-west"
+          data-philosopher="seneca"
+          data-direction="west"
+          data-active="false"
+        >
+          <span class="cardinal-name">Sêneca</span>
+        </span>
+
+        <div class="dial-frame">
+          <svg
+            class="compass-svg"
+            viewBox="0 0 400 400"
+            aria-hidden="true"
           >
-            <span class="cardinal-name">Marco Aurélio</span>
-          </span>
+            <defs>
+              <radialGradient id="dial-depth" cx="50%" cy="46%" r="54%">
+                <stop offset="0%" stop-color="#142740" />
+                <stop offset="68%" stop-color="#0c1b2f" />
+                <stop offset="100%" stop-color="#07111f" />
+              </radialGradient>
+              <linearGradient id="brass-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f5de96" />
+                <stop offset="50%" stop-color="#c99a3e" />
+                <stop offset="100%" stop-color="#f0d382" />
+              </linearGradient>
+              <linearGradient id="rose-brass-east" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#b5944d" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#7d642e" stop-opacity="0.22" />
+              </linearGradient>
+              <linearGradient id="rose-brass-west" x1="100%" y1="50%" x2="0%" y2="50%">
+                <stop offset="0%" stop-color="#b5944d" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#7d642e" stop-opacity="0.22" />
+              </linearGradient>
+              <linearGradient id="needle-north-light" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fae49c" />
+                <stop offset="60%" stop-color="#e6bc55" />
+                <stop offset="100%" stop-color="#d4a33b" />
+              </linearGradient>
+              <linearGradient id="needle-north-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c79532" />
+                <stop offset="100%" stop-color="#8c641f" />
+              </linearGradient>
+              <linearGradient id="needle-south-light" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#506b8c" />
+                <stop offset="100%" stop-color="#2c425d" />
+              </linearGradient>
+              <linearGradient id="needle-south-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#253a54" />
+                <stop offset="100%" stop-color="#111e30" />
+              </linearGradient>
+              <filter id="needle-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="4" stdDeviation="4.5" flood-color="#02050a" flood-opacity="0.72" />
+              </filter>
+            </defs>
 
-          <span
-            class="cardinal-label cardinal-west"
-            data-philosopher="seneca"
-            data-direction="west"
-            data-active="false"
+            <circle cx="200" cy="200" r="192" fill="url(#dial-depth)" stroke="url(#brass-ring)" stroke-width="2.8" />
+            <circle cx="200" cy="200" r="182" fill="none" stroke="url(#brass-ring)" stroke-opacity="0.65" stroke-width="1.1" />
+            <circle cx="200" cy="200" r="138" fill="none" stroke="#c9a558" stroke-opacity="0.24" stroke-width="1" />
+            <circle cx="200" cy="200" r="94" fill="none" stroke="#c9a558" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="2.5 5.5" />
+
+            <g id="dial-ticks" stroke="#e2c275"></g>
+
+            <g class="compass-rose">
+              <polygon points="200,56 205,200 195,200" fill="#a88846" opacity="0.25" />
+              <polygon points="200,344 205,200 195,200" fill="#a88846" opacity="0.25" />
+              <polygon points="36,200 200,192 200,208" fill="url(#rose-brass-west)" />
+              <polygon points="364,200 200,192 200,208" fill="url(#rose-brass-east)" />
+            </g>
+
+            <g id="compass-needle" class="compass-needle" filter="url(#needle-shadow)">
+              <polygon points="200,8 200,200 183,200" fill="url(#needle-north-light)" stroke="#fcecb4" stroke-width="0.6" />
+              <polygon points="200,8 217,200 200,200" fill="url(#needle-north-dark)" stroke="#b5862c" stroke-width="0.6" />
+              <polygon points="200,384 200,200 185,200" fill="url(#needle-south-light)" stroke="#6c86a6" stroke-width="0.6" />
+              <polygon points="200,384 215,200 200,200" fill="url(#needle-south-dark)" stroke="#3e5672" stroke-width="0.6" />
+              <circle cx="200" cy="200" r="18" fill="#0b1829" stroke="#e2c275" stroke-width="2.5" />
+            </g>
+          </svg>
+
+          <button
+            type="button"
+            id="spin-button"
+            class="compass-hub"
+            aria-label="Girar a bússola estóica"
           >
-            <span class="cardinal-name">Sêneca</span>
-          </span>
-
-          <div class="dial-frame">
-            <svg
-              class="compass-svg"
-              viewBox="0 0 400 400"
-              aria-hidden="true"
-            >
-              <defs>
-                <radialGradient id="dial-depth" cx="50%" cy="46%" r="54%">
-                  <stop offset="0%" stop-color="#172536" />
-                  <stop offset="72%" stop-color="#101A26" />
-                  <stop offset="100%" stop-color="#0B131D" />
-                </radialGradient>
-                <linearGradient id="brass-ring" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#E7C87E" />
-                  <stop offset="50%" stop-color="#B79246" />
-                  <stop offset="100%" stop-color="#F0D796" />
-                </linearGradient>
-                <linearGradient id="needle-north-light" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FAF0CE" />
-                  <stop offset="65%" stop-color="#E7C87E" />
-                  <stop offset="100%" stop-color="#C89F4F" />
-                </linearGradient>
-                <linearGradient id="needle-north-dark" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#C9A252" />
-                  <stop offset="100%" stop-color="#8B6C31" />
-                </linearGradient>
-                <linearGradient id="needle-south-light" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#435A75" />
-                  <stop offset="100%" stop-color="#27384D" />
-                </linearGradient>
-                <linearGradient id="needle-south-dark" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#26364A" />
-                  <stop offset="100%" stop-color="#141F2D" />
-                </linearGradient>
-                <filter id="needle-shadow" x="-30%" y="-30%" width="160%" height="160%">
-                  <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#02050A" flood-opacity="0.65" />
-                </filter>
-              </defs>
-
-              <circle cx="200" cy="200" r="192" fill="url(#dial-depth)" stroke="url(#brass-ring)" stroke-width="2.5" />
-              <circle cx="200" cy="200" r="178" fill="none" stroke="#9E7F40" stroke-opacity="0.45" stroke-width="1" />
-              <circle cx="200" cy="200" r="142" fill="none" stroke="#9E7F40" stroke-opacity="0.28" stroke-width="1" />
-              <circle cx="200" cy="200" r="96" fill="none" stroke="#9E7F40" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 6" />
-
-              <g id="dial-ticks" stroke="#D9B66B"></g>
-
-              <g class="compass-rose" opacity="0.32">
-                <polygon points="200,48 211,189 200,200 189,189" fill="#D9B66B" />
-                <polygon points="352,200 211,211 200,200 211,189" fill="#9E7F40" />
-                <polygon points="200,352 189,211 200,200 211,211" fill="#D9B66B" />
-                <polygon points="48,200 189,189 200,200 189,211" fill="#9E7F40" />
-                <polygon points="282,118 208,192 200,200 192,192" fill="#9E7F40" opacity="0.55" transform="rotate(45 200 200)" />
-                <polygon points="282,118 208,192 200,200 192,192" fill="#9E7F40" opacity="0.55" transform="rotate(135 200 200)" />
-                <polygon points="282,118 208,192 200,200 192,192" fill="#9E7F40" opacity="0.55" transform="rotate(225 200 200)" />
-                <polygon points="282,118 208,192 200,200 192,192" fill="#9E7F40" opacity="0.55" transform="rotate(315 200 200)" />
-              </g>
-
-              <g id="compass-needle" class="compass-needle" filter="url(#needle-shadow)">
-                <polygon points="200,12 200,200 176,200" fill="url(#needle-north-light)" stroke="#F7E4B4" stroke-width="0.75" />
-                <polygon points="200,12 224,200 200,200" fill="url(#needle-north-dark)" stroke="#B89246" stroke-width="0.75" />
-                <polygon points="200,372 200,200 178,200" fill="url(#needle-south-light)" stroke="#627892" stroke-width="0.75" />
-                <polygon points="200,372 222,200 200,200" fill="url(#needle-south-dark)" stroke="#495E76" stroke-width="0.75" />
-                <circle cx="200" cy="200" r="18" fill="#0E1722" stroke="#D9B66B" stroke-width="2.5" />
-              </g>
-            </svg>
-
-            <button
-              type="button"
-              id="spin-button"
-              class="compass-hub"
-              aria-label="Girar a bússola estóica"
-            >
-              Girar
-            </button>
-          </div>
-
-          <span
-            class="cardinal-label cardinal-east"
-            data-philosopher="epiteto"
-            data-direction="east"
-            data-active="false"
-          >
-            <span class="cardinal-name">Epíteto</span>
-          </span>
-
-          <span
-            class="cardinal-label cardinal-south"
-            data-philosopher="zenao"
-            data-direction="south"
-            data-active="false"
-          >
-            <span class="cardinal-name">Zenão</span>
-          </span>
+            Girar
+          </button>
         </div>
-      </section>
 
-      <section class="quote-section" aria-label="Frase sorteada">
-        <div id="error-banner" class="error-banner" role="alert" hidden></div>
-        <figure id="quote-stage" class="quote-stage" aria-live="polite" aria-atomic="true" data-state="idle">
-          <blockquote id="quote-text" class="quote-text">
-            Toque no centro da bússola para revelar um pensamento estóico.
-          </blockquote>
-          <figcaption id="quote-author" class="quote-author"></figcaption>
-        </figure>
-      </section>
-    </main>
-  </div>
+        <span
+          class="cardinal-label cardinal-east"
+          data-philosopher="epiteto"
+          data-direction="east"
+          data-active="false"
+        >
+          <span class="cardinal-name">Epíteto</span>
+        </span>
+
+        <span
+          class="cardinal-label cardinal-south"
+          data-philosopher="zenao"
+          data-direction="south"
+          data-active="false"
+        >
+          <span class="cardinal-name">Zenão</span>
+        </span>
+      </div>
+
+      <footer class="compass-signature" aria-label="Assinatura do aplicativo">
+        <div class="signature-divider" aria-hidden="true">
+          <span class="signature-line signature-line-left"></span>
+          <svg class="signature-star" viewBox="0 0 16 16" width="12" height="12">
+            <path d="M8 0 L9.8 6.2 L16 8 L9.8 9.8 L8 16 L6.2 9.8 L0 8 L6.2 6.2 Z" fill="#e2c275" />
+          </svg>
+          <span class="signature-line signature-line-right"></span>
+        </div>
+        <p class="compass-domain">bussola-estoica.web.app</p>
+      </footer>
+    </section>
+  </main>
 
   <script type="module" src="./src/app.js"></script>
 </body>
